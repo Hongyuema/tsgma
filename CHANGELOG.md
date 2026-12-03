@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.0
+
+- Uses 1992–2017 country means for non-HDL cholesterol and hypertension, and 1992–2014 means for diabetes.
+- Uses 1997–2014 temporal outcomes with preceding five-year histories beginning in 1992; retains every adjusted-stage country.
+- Reports full-sample and matched-sample crude correlations and period/sampling sensitivity comparisons.
+- Recalculates all primary diagnostics, joint dietary models, available-case models and repeated-design simulations for this specification.
+- Retains original geographic-map artwork and updates the native Prism statistical panels and complete-country atlas.
+- Records 28 zero-star, 13 one-star, seven two-star and no three-star pairs.
+
+
 ## 1.3.0
 
 - Unifies primary figures and all three grading stages on the 1990–2014 pair-specific populations.

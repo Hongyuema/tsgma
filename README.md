@@ -2,50 +2,43 @@
 
 Research code accompanying *Three-star Global Macro Association analysis for exploratory screening and the construction of macro association networks* by Hongyue Ma.
 
-Version 1.3.0 supplies the unified primary analysis and expanded methodological evaluation for the second revision. Stars record concordance under a specified rule; they are not probabilities of truth or a universal ranking of scientific credibility. Adjusted and temporal results are retained independently of the crude gate.
+Version 1.4.0 uses outcome-specific country-mean periods and a common temporal interval. Stars record concordance under a specified cumulative rule. They are not probabilities of truth or a universal ranking of scientific credibility.
 
-## Installation
+## Reproduction
 
-Use Python 3.12 and the versions in `requirements.txt`:
+Use Python 3.12 and install `requirements.txt` in a virtual environment. The frozen archive `data/tsgma-data-v1.4.0.zip` supplies aggregate inputs and reference results. The preparation command extracts the inputs to `data/study`; no live download is needed.
 
 ```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
 python -m pip install -r requirements.txt
-```
-
-## Reproduce the primary analysis
-
-The frozen archive is `data/tsgma-data-v1.3.0.zip`. The extraction command creates `data/study` and the reference-result directories. No live download is required. Run from this repository:
-
-```bash
 python code/prepare_inputs.py
-python code/empirical.py
-python code/diagnostics.py
+python code/primary_analysis.py
+python code/primary_diagnostics.py
+python code/primary_sensitivity.py
 python code/simulation.py
-python code/validate.py
+python code/validate_primary.py
+python -m unittest discover -s tests -v
 ```
 
-The empirical command builds the 192-code source frame, applies pair-specific eligibility, and estimates the 1990–2014 primary, 1992–2014 sensitivity and selected-window models. The diagnostics command calculates primary-sample diagnostics, mutually adjusted food models, a specified equal-energy contrast and available-case temporal models. The simulation command generates 1,000 independent designs for each of 12 scenarios and reports every grade, direct-screen performance and Monte Carlo uncertainty. Runtime depends on the numerical library and available hardware. Setting `OPENBLAS_NUM_THREADS=1` avoids overhead from small multithreaded matrix operations.
+Commands work independently of the current directory. Results are written to `results`; `TSGMA_DATA` and `TSGMA_OUTPUT` override the input and output directories. `OPENBLAS_NUM_THREADS=1` can reduce overhead for small matrix operations. Simulations use 1,000 independent panels under each of 12 scenarios and take longer than the empirical analyses. Set `TSGMA_REPS` only for a shorter development run; such a run does not reproduce the manuscript simulation results.
 
-Outputs are written to `results`. Set `TSGMA_DATA` and `TSGMA_OUTPUT` to use other input and output locations. Reference outputs for the manuscript are in `reference_results/revision_2`. The validation command independently checks trend-model projections against full-dummy regressions, multiplicity calculations, sample counts, native Prism fits and simulation records. Tests for the original balanced estimator and grading rule can also be run with `python -m unittest discover -s tests -v`.
+## Primary specification
 
-## Analytical populations
+Country means cover 1992–2017 for non-HDL cholesterol and hypertension and 1992–2014 for diabetes. Within a pair, food, outcome and covariates use identical years. Complete food and outcome records yield 155–159 countries; GDP and energy availability yield 140–143 adjusted-stage countries. Crude correlations are also reported on those adjusted samples.
 
-The primary models use 119–122 countries per pair, with outcomes in 1990–2014 and complete histories beginning in 1985. All three grading stages use identical countries within a pair. A 1992–2014 comparison retains the same countries. Available-case temporal models use 145–149 countries with at least ten eligible outcome years and complete five-year histories for each retained observation. They estimate relationships in a different population and do not replace primary grades.
+Temporal outcomes cover 1997–2014, using mean exposure over the preceding five years and histories beginning in 1992. All adjusted-stage countries are retained. Models include current food, current and lagged log GDP and energy, country/year effects and country-specific trends. Linear trends define the primary rule; quadratic and natural cubic spline models assess trend sensitivity. Every testing family includes all 48 pairs.
+
+Primary counts are 28 zero-star, 13 one-star, seven two-star and no three-star pairs. Eight adjusted-only associations fail the crude gate. The main and matched-sample results estimate different quantities and must be read with their samples, periods and uncertainty.
+
+## Reference results and alternatives
+
+`reference_results/outcome_periods` contains the version 1.4.0 reference outputs. The primary file is `primary_candidate.csv`; its filename is retained for reproducibility, but these are the primary estimates. `primary_comparators.csv` isolates crude-sample restriction and a common 1992–2014 mean period. The earlier-start available-case analysis uses 1992–2014 outcomes and separate country-year populations.
+
+`reference_results/revision_2` and earlier scripts preserve the preceding common-period and historical supplementary analyses. They are not the version 1.4.0 primary specification. The selected 1994–2004 cereal–diabetes example remains exploratory and fails full-search correction and nonlinear trend checks.
 
 ## Figures
 
-Native Prism projects and complete panels accompany the submission archive. The public data archive includes regression exports for numerical verification. Scatterplots use primary pair-specific country means. The annual curves are descriptive examples and do not determine grades. The accompanying atlas includes every primary-eligible country for each of the three displayed pairs with common axes. The original figure arrangement is retained.
-
-## Supplementary and historical analyses
-
-Earlier scripts and frozen outputs are retained for the alternative-sample analyses identified in the supplement. They must not be mistaken for the primary version 1.3.0 estimates. The original cereal country means have no fully recovered formula; the primary analysis uses FAO item 2905 explicitly. The selected 1994–2004 result remains exploratory and fails full-search correction and nonlinear-trend checks.
+Native Prism projects accompany the submission package; the public archive includes regression exports for numerical verification. Scatterplots use the primary means. The annual curves use the frozen source series; the 18 displayed countries are nonprobability examples. The atlas shows every temporal-eligible country for the corresponding three pairs over 1997–2014. The original geographic-map artwork is retained as descriptive context at the author's request; its source Tableau workbook was not recovered. Do not use its raster colours as numerical inputs. Assembly records preserve working paths and are distinct from the portable numerical commands.
 
 ## Data and licensing
 
-Code is licensed under MIT. Source data retain their original terms; see `data/LEGACY_SOURCES_AND_LICENCES.md`. Source identifiers, definitions and eligibility are documented in the manuscript supplement and data dictionary. This repository contains aggregate national data, with no individual participant records.
-
-## Citation and versions
-
-Record version 1.3.0 when using the analyses for this revision. Version 1.2.0 remains archived at doi:10.5281/zenodo.24527413 and implements the earlier cumulative analysis. That DOI does not identify the new results. See `CHANGELOG.md` for the version differences.
+Code is licensed under MIT. Aggregate third-party data retain their source-specific terms; see `data/LEGACY_SOURCES_AND_LICENCES.md`. No individual participant records are included. The earlier version 1.2.0 is archived at doi:10.5281/zenodo.24527413; that DOI does not identify version 1.4.0.

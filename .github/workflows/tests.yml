@@ -12,8 +12,7 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - run: python -m unittest discover -s tests -v
       - run: python code/prepare_inputs.py
-      - run: python code/empirical.py
-      - run: python code/diagnostics.py
-      - run: python code/check_reference.py
+      - run: python -m unittest discover -s tests -v
+      - run: python code/primary_analysis.py
+      - run: python code/validate_primary.py

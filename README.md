@@ -41,4 +41,4 @@ Native Prism projects accompany the submission package; the public archive inclu
 
 ## Data and licensing
 
-Code is licensed under MIT. Aggregate third-party data retain their source-specific terms; see `data/LEGACY_SOURCES_AND_LICENCES.md`. No individual participant records are included. The earlier version 1.2.0 is archived at doi:10.5281/zenodo.24527413; that DOI does not identify version 1.4.0.
+Code is licensed under MIT. Aggregate third-party data retain their source-specific terms; see `data/LEGACY_SOURCES_AND_LICENCES.md`. No individual participant records are included. Version 1.4.0: doi:10.5281/zenodo.24787429. The earlier version 1.2.0 remains available at doi:10.5281/zenodo.24527413. The retained version 1.3.0 data archive belongs to the preceding specification.

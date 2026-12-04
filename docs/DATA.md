@@ -1,41 +1,19 @@
 # Data and source materials
 
-The accompanying numerical archive is `data/tsgma-data-v1.2.0.zip`. It contains the cumulative grading results. The version-specific data and code deposit is doi:10.5281/zenodo.24527413. Version 1.1.0 remains available as a historical release. The README, variable dictionary and component licence notices are also available in `data/`.
+The current numerical inputs and reference results are distributed in `data/tsgma-data-v1.4.0.zip`. Version 1.4.1 revises documentation and retains those data and numerical results unchanged. The corresponding code and data deposit is doi:10.5281/zenodo.24813926.
 
-This archive contains the frozen numerical inputs and reference results for the dietary application of Three-star Global Macro Association analysis. It supports reproduction of all numerical analyses, including eligibility assessment, country-mean associations, temporal models, sensitivity analyses, simulations and the complete period search. No participant-level records are included.
+## Primary analysis
 
-## Reproduction
+Run `python code/prepare_inputs.py` to extract the frozen inputs. The repository README gives the analysis and verification commands. Source files contain country-level aggregates, with no participant-level records. The data README describes the archive structure and source-specific terms of reuse.
 
-Use the code in Hongyuema/tsgma, version 1.2.0, and the pinned Python environment described in its README. From the code repository:
+Country means cover 1992–2017 for non-HDL cholesterol and hypertension and 1992–2014 for diabetes. Crude samples include 155–159 countries or regions; the adjusted samples include 140–143. Temporal outcomes cover 1997–2014, using exposure histories from 1992 and retaining all adjusted-stage countries. The 48 primary grades comprise 28 zero-star, 13 one-star, seven two-star and no three-star pairs.
 
-```bash
-python code/reproduce.py --analysis-only \
-  --archive /path/to/tsgma-data-v1.2.0 \
-  --output /path/to/new-reconstruction
-```
+## Historical comparisons
 
-The output directory must be new. The runner first checks SHA-256 hashes, then rebuilds the analyses in that directory and compares all 116 numerical tables and four analysis-metadata records. It does not download replacement data. The public archive excludes publication artwork and published source documents. The numerical observations in eight historical Prism projects are supplied as lossless CSV exports; the original project formatting is not needed for the statistical calculations.
+Earlier versioned archives and reference results retain the historical country means, common-period analyses and complete exploratory period search. Their periods, samples and variable definitions differ from the current primary specification. The 1994–2004 cereal–diabetes example illustrates sensitivity to observation-period selection; it does not survive correction across the full search or nonlinear-trend checks.
 
-## Contents
+Some historical country-mean source vintages remain incompletely documented. Those fields are used for secondary comparisons; primary models use documented annual food, outcome, GDP and total-energy series.
 
-| Directory | Contents |
-| --- | --- |
-| `inputs` | Historical country-mean workbook, frozen WHO diabetes query, World Bank regional classifications and supplementary covariate series |
-| `annual_sources` | Frozen dietary, total-energy, cereal, GDP and health series, with source metadata |
-| `historical_sources` | Historical workbooks and dietary export used to reconstruct country means and source definitions |
-| `historical_plot_inputs` | Numerical observations from eight descriptive time-series examples and the alcohol-source workbook |
-| `grading_1990_2014` | Primary annual panel, pair-specific eligibility, grades and timing checks |
-| `period_search` | All 952 period–lag settings and their estimates, including unsuccessful settings |
-| Other analysis directories | Country-mean results, sensitivity analyses, diagnostics, simulations and source comparisons |
+## Interpretation and reuse
 
-The reference results are comparison targets, not substitutes for executing the analysis. Historical and harmonized inputs are kept separate because their food definitions, source releases and coverage differ. The original release underlying some historical food means remains unresolved; the frozen working files reproduce those means without claiming otherwise.
-
-## Interpretation
-
-The primary outcome period is 1990–2014, with exposure history from 1985. Pair-specific completeness yields 119–122 countries or regions. Of 48 pairs, 29 receive no star, 12 receive one star and seven receive two stars; none receives three stars. The cereals–diabetes result for 1994–2004 is an exploratory illustration of observation-period dependence. It satisfies the within-setting rule but not correction over the full search.
-
-Dietary measures represent food availability, not measured individual intake. The health series are population estimates. Associations and grades do not establish individual effects, causal direction or the validity of an intervention.
-
-## Attribution and reuse
-
-Read `SOURCES_AND_LICENCES.md` before reuse. The code's MIT licence does not cover these data. Source-specific rights and conditions are retained, including the non-commercial, share-alike terms recorded in the frozen metadata. No ownership of third-party data is claimed. The data dictionary identifies key variables and units; the manifest identifies exact file versions.
+Food supply represents availability rather than measured individual intake. Health series are population estimates. The associations do not establish individual effects, causal direction or intervention effects. Source-specific rights and conditions are recorded in `data/SOURCES_AND_LICENCES.md`; the code licence does not replace those terms.

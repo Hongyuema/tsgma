@@ -1,3 +1,9 @@
+# Numerical verification
+
+## Current analysis
+
+Version 1.4.1 changes documentation only. It retains the statistical code, inputs and numerical reference results of version 1.4.0. The current primary checks are implemented in `code/validate_primary.py`; unit tests are in `tests/`. The following dated records describe earlier releases and their corresponding analyses.
+
 # Cumulative grading verification
 
 Version 1.2.0 retains the frozen inputs, analytical samples and model specifications. Eight independent tests passed, including checks that adjustment-only support cannot bypass the crude stage, direction reversals prevent promotion, all three P values enter the conjunction, and multiplicity correction uses the full family. Independent explicit-design calculations verified the primary and sensitivity panel estimates and grades.
@@ -12,7 +18,7 @@ The following sections document earlier verification of version 1.1.0, not the c
 
 ## Public data release, 25 November 2026
 
-Version 1.1.0 adds a numerical-only reproduction mode and the public data archive. A fresh reconstruction using that archive reproduced all 116 numerical tables: 108 were byte-identical and eight agreed within the stated tolerances. All four analysis-metadata comparisons passed. The public reference metadata record the distributed files: two non-computational source documents are excluded, and machine-specific workbook save-location hints are removed. All worksheet contents, numerical inputs and estimates were unchanged. All observations exported from the eight historical Prism projects were checked for exact equality with their original series. The six independent statistical tests also passed.
+Version 1.1.0 adds a numerical-only reproduction mode and the public data archive. A fresh reconstruction using that archive reproduced all 116 numerical tables: 108 were byte-identical and eight agreed within the stated tolerances. All four analysis-metadata comparisons passed. The public reference metadata identify the distributed inputs and outputs. All observations exported from the eight historical Prism projects were checked for exact equality with their original series. The six independent statistical tests also passed.
 
 The file-level numerical report is `docs/public_data_reproduction_report.csv`. The earlier full-artwork verification below remains a separate check of the licensed submission archive; no public-artwork reproduction is claimed.
 

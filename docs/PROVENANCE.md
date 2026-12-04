@@ -1,7 +1,5 @@
 # Development provenance
 
-The analysis implements the TSGMA specification developed for the accompanying manuscript by Hongyue Ma. Source reconciliation, eligibility rules and exploratory choices are documented with the study materials.
+The implementation follows the TSGMA specification described in the accompanying manuscript by Hongyue Ma. Data sources, eligibility criteria and exploratory analyses are documented in the study materials.
 
-OpenAI Codex assisted with code preparation, documentation, formatting and verification. The verification record describes the checks actually executed; it is not a claim of independent replication or an assurance that all modelling assumptions hold. Scientific interpretation and responsibility remain with the author.
-
-The public repository excludes conversation records, local workstation paths, manuscript drafts, credentials and third-party artwork. Changes to the statistical specification should be documented separately from formatting and documentation changes.
+OpenAI Codex was used to assist with code preparation, documentation and verification. The author is responsible for the analytical decisions, interpretation and final implementation. The numerical checks described in VALIDATION.md assess reproducibility of the calculations; they do not constitute independent validation of the statistical models.

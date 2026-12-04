@@ -32,14 +32,4 @@ The output directory must be new. The runner first checks SHA-256 hashes, then r
 | `period_search` | All 952 period–lag settings and their estimates, including unsuccessful settings |
 | Other analysis directories | Country-mean results, sensitivity analyses, diagnostics, simulations and source comparisons |
 
-The reference results are comparison targets, not substitutes for executing the analysis. Historical and harmonized inputs are kept separate because their food definitions, source releases and coverage differ. The original release underlying some historical food means remains unresolved; the frozen working files reproduce those means without claiming otherwise. Machine-specific save-location hints have been removed from workbook metadata; all worksheet contents are unchanged. The public manifest and reference metadata record the distributed files and omit two non-computational source documents that are not included.
-
-## Interpretation
-
-The primary outcome period is 1990–2014, with exposure history from 1985. Pair-specific completeness yields 119–122 countries or regions. Of 48 pairs, 29 receive no star, 12 receive one star and seven receive two stars; none receives three stars. The cereals–diabetes result for 1994–2004 is an exploratory illustration of observation-period dependence. It satisfies the within-setting rule but not correction over the full search.
-
-Dietary measures represent food availability, not measured individual intake. The health series are population estimates. Associations and grades do not establish individual effects, causal direction or the validity of an intervention.
-
-## Attribution and reuse
-
-Read `SOURCES_AND_LICENCES.md` before reuse. The code's MIT licence does not cover these data. Source-specific rights and conditions are retained, including the non-commercial, share-alike terms recorded in the frozen metadata. No ownership of third-party data is claimed. The data dictionary identifies key variables and units; the manifest identifies exact file versions.
+Reference results allow numerical comparison with a fresh execution of the analyses. Historical country summaries and harmonized annual inputs are stored separately because their definitions, source releases and coverage differ. Source vintages are incomplete for some historical country-mean fields. These secondary comparisons are distinguished from the primary models, which use documented annual food, outcome, GDP and energy records. The manifest gives checksums for the distributed files.

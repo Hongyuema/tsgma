@@ -44,7 +44,7 @@ https://barrolee.github.io/BarroLeeDataSet/OUPProj.html
 
 ## Study processing and limitations
 
-The analysis aligns country codes and observation years, aggregates food items, constructs complete-case samples, calculates country means and delayed variables, and estimates the models described in the code. The historical workbook also contains tobacco, overweight and recorded-calorie covariates whose exact source vintages or construction are incompletely documented. Those limitations are retained; the values are not presented as newly verified original measurements.
+The analysis aligns country codes and observation years, aggregates food items, constructs complete-case samples, calculates country means and delayed variables, and estimates the models described in the code. The historical workbook also contains tobacco, overweight and recorded-calorie covariates whose exact source vintages or construction are incompletely documented. These fields are used only in secondary historical comparisons; the primary models use documented annual food, outcome, GDP and total-energy series.
 
 Our World in Data's own processing and documentation are available under CC BY, while third-party data retain their provider terms: https://ourworldindata.org/faqs#can-i-reuse-or-republish-your-data
 

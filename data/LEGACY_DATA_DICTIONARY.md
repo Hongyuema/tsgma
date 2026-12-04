@@ -2,7 +2,7 @@
 
 ## Identifiers and missing observations
 
-`Code` identifies a country or region using the source's three-letter code. `Entity`, where present, gives its name. `Year` is a calendar year. A blank numerical field denotes a missing observation, not zero. Zero food supply is retained where reported. Country aggregates in the source files may include entities outside the analytical samples; eligibility files identify the actual samples. Do not infer a common sample from the number of rows in a source file.
+`Code` identifies a country or region using the source's three-letter code. `Entity`, where present, gives its name. `Year` is a calendar year. A blank numerical field denotes a missing observation, not zero. Zero food supply is retained where reported. Country aggregates in the source files may include entities outside the analytical samples; eligibility files identify the actual samples. The analytical population is defined by pair-specific eligibility, rather than by the row count of a source file.
 
 ## Analysis variables
 
@@ -22,11 +22,15 @@
 | `BMI>25` | Historical overweight-prevalence covariate, percent; source vintage is not fully documented in the original workbook |
 | `Calories` | Recorded historical calorie covariate; its original construction is unresolved and it is not substituted for harmonized `Total_energy` |
 
-## Key files
+## Current primary files
 
-`grading_1990_2014/panel_1985_2014.csv` is the primary harmonized annual panel. Eligibility is evaluated separately for each food–outcome pair. The preceding five-year exposure mean is constructed from years t−5 through t−1; it excludes year t. Current and delayed covariates, country and year effects, and country-specific linear trends are defined in the code.
+The current primary results are in `reference_results/outcome_periods/primary_candidate.csv`. Eligibility, country-mean values, comparator estimates and diagnostics are stored in the same directory. Country means cover 1992–2017 for non-HDL cholesterol and hypertension and 1992–2014 for diabetes. The common temporal outcome period is 1997–2014, with preceding five-year histories beginning in 1992.
 
-`grading_1990_2014/third_star_grades.csv` contains the primary estimates and grades. Confidence limits are on the scale specified by the corresponding estimator. P values and adjusted probabilities are distinct quantities; `q` denotes false-discovery-rate adjustment and Holm-adjusted P values control family-wise error. A grade is an ordered support category under the stated model, not an effect-size measure.
+## Historical files
+
+`grading_1990_2014/panel_1985_2014.csv` is the harmonized annual panel for the earlier 1990–2014 analysis. Eligibility is evaluated separately for each food–outcome pair. The preceding five-year exposure mean is constructed from years t−5 through t−1; it excludes year t. Current and delayed covariates, country and year effects, and country-specific linear trends are defined in the code.
+
+`grading_1990_2014/third_star_grades.csv` contains the earlier 1990–2014 estimates and grades. Confidence limits are on the scale specified by the corresponding estimator. P values and adjusted probabilities are distinct quantities; `q` denotes false-discovery-rate adjustment and Holm-adjusted P values control family-wise error. A grade records the criteria satisfied under the stated cumulative rule; it is neither an effect-size measure nor a calibrated probability of truth.
 
 `results/analysis_snapshot.csv` retains the historical 158-country working table. `outcome_audit/corrected_snapshot.csv` contains the health-mean reconstruction. These are distinct from the pair-specific primary samples and should not be pooled into a single table of independent observations.
 

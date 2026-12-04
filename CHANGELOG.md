@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+
+Documentation revision accompanying the revised manuscript presentation. Clarifies visualization software, data provenance and reproduction instructions. Statistical code, data and numerical reference results are unchanged from version 1.4.0.
+
 ## 1.4.0
 
 - Uses 1992–2017 country means for non-HDL cholesterol and hypertension, and 1992–2014 means for diabetes.

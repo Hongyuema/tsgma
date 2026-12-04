@@ -2,7 +2,7 @@
 
 Research code accompanying *Three-star Global Macro Association analysis for exploratory screening and the construction of macro association networks* by Hongyue Ma.
 
-Version 1.4.0 uses outcome-specific country-mean periods and a common temporal interval. Stars record concordance under a specified cumulative rule. They are not probabilities of truth or a universal ranking of scientific credibility.
+Version 1.4.1 uses outcome-specific country-mean periods and a common temporal interval. Stars record concordance under a specified cumulative rule. They are not probabilities of truth or a universal ranking of scientific credibility.
 
 ## Reproduction
 
@@ -27,18 +27,18 @@ Country means cover 1992–2017 for non-HDL cholesterol and hypertension and 199
 
 Temporal outcomes cover 1997–2014, using mean exposure over the preceding five years and histories beginning in 1992. All adjusted-stage countries are retained. Models include current food, current and lagged log GDP and energy, country/year effects and country-specific trends. Linear trends define the primary rule; quadratic and natural cubic spline models assess trend sensitivity. Every testing family includes all 48 pairs.
 
-Primary counts are 28 zero-star, 13 one-star, seven two-star and no three-star pairs. Eight adjusted-only associations fail the crude gate. The main and matched-sample results estimate different quantities and must be read with their samples, periods and uncertainty.
+Primary counts are 28 zero-star, 13 one-star, seven two-star and no three-star pairs. Eight adjusted-only associations do not meet the crude-correlation criterion. The main and matched-sample results estimate different quantities and must be read with their samples, periods and uncertainty.
 
 ## Reference results and alternatives
 
-`reference_results/outcome_periods` contains the version 1.4.0 reference outputs. The primary file is `primary_candidate.csv`; its filename is retained for reproducibility, but these are the primary estimates. `primary_comparators.csv` isolates crude-sample restriction and a common 1992–2014 mean period. The earlier-start available-case analysis uses 1992–2014 outcomes and separate country-year populations.
+`reference_results/outcome_periods` contains the primary reference outputs. `primary_candidate.csv` reports the primary estimates. `primary_comparators.csv` isolates crude-sample restriction and a common 1992–2014 mean period. The earlier-start available-case analysis uses 1992–2014 outcomes and separate country-year populations.
 
-`reference_results/revision_2` and earlier scripts preserve the preceding common-period and historical supplementary analyses. They are not the version 1.4.0 primary specification. The selected 1994–2004 cereal–diabetes example remains exploratory and fails full-search correction and nonlinear trend checks.
+`reference_results/revision_2` and earlier scripts preserve the preceding common-period and historical supplementary analyses. They are not the primary specification. The selected 1994–2004 cereal–diabetes example remains exploratory and fails full-search correction and nonlinear trend checks.
 
 ## Figures
 
-Native Prism projects accompany the submission package; the public archive includes regression exports for numerical verification. Scatterplots use the primary means. The annual curves use the frozen source series; the 18 displayed countries are nonprobability examples. The atlas shows every temporal-eligible country for the corresponding three pairs over 1997–2014. The original geographic-map artwork is retained as descriptive context at the author's request; its source Tableau workbook was not recovered. Do not use its raster colours as numerical inputs. Assembly records preserve working paths and are distinct from the portable numerical commands.
+Native Prism projects accompany the submission package; the public archive includes regression exports for numerical verification. Scatterplots use the primary means. The annual curves use the frozen source series; the 18 displayed countries are nonprobability examples. The atlas shows every temporal-eligible country for the corresponding three pairs over 1997–2014. Geographical maps were prepared in Tableau Desktop 2022.2; the panels were assembled in Adobe Illustrator.
 
 ## Data and licensing
 
-Code is licensed under MIT. Aggregate third-party data retain their source-specific terms; see `data/LEGACY_SOURCES_AND_LICENCES.md`. No individual participant records are included. Version 1.4.0: doi:10.5281/zenodo.24787429. The earlier version 1.2.0 remains available at doi:10.5281/zenodo.24527413. The retained version 1.3.0 data archive belongs to the preceding specification.
+Code is licensed under MIT. Aggregate third-party data retain their source-specific terms; see `data/LEGACY_SOURCES_AND_LICENCES.md`. No individual participant records are included. Version 1.4.1: doi:10.5281/zenodo.24813926. The earlier version 1.2.0 remains available at doi:10.5281/zenodo.24527413. The retained version 1.3.0 data archive belongs to the preceding specification.

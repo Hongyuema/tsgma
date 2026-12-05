@@ -22,15 +22,15 @@
 | `BMI>25` | Historical overweight-prevalence covariate, percent; source vintage is not fully documented in the original workbook |
 | `Calories` | Recorded historical calorie covariate; its original construction is unresolved and it is not substituted for harmonized `Total_energy` |
 
-## Current primary files
+## Primary files
 
-The current primary results are in `reference_results/outcome_periods/primary_candidate.csv`. Eligibility, country-mean values, comparator estimates and diagnostics are stored in the same directory. Country means cover 1992–2017 for non-HDL cholesterol and hypertension and 1992–2014 for diabetes. The common temporal outcome period is 1997–2014, with preceding five-year histories beginning in 1992.
+The primary results are in `reference_results/outcome_periods/primary_candidate.csv`. Eligibility, country-mean values, comparator estimates and diagnostics are stored in the same directory. Country means cover 1992–2017 for non-HDL cholesterol and hypertension and 1992–2014 for diabetes. The common temporal outcome period is 1997–2014, with preceding five-year histories beginning in 1992.
 
 ## Historical files
 
-`grading_1990_2014/panel_1985_2014.csv` is the harmonized annual panel for the earlier 1990–2014 analysis. Eligibility is evaluated separately for each food–outcome pair. The preceding five-year exposure mean is constructed from years t−5 through t−1; it excludes year t. Current and delayed covariates, country and year effects, and country-specific linear trends are defined in the code.
+`grading_1990_2014/panel_1985_2014.csv` is the harmonized annual panel for the common 1990–2014 analysis. Eligibility is evaluated separately for each food–outcome pair. The preceding five-year exposure mean is constructed from years t−5 through t−1; it excludes year t. Current and delayed covariates, country and year effects, and country-specific linear trends are defined in the code.
 
-`grading_1990_2014/third_star_grades.csv` contains the earlier 1990–2014 estimates and grades. Confidence limits are on the scale specified by the corresponding estimator. P values and adjusted probabilities are distinct quantities; `q` denotes false-discovery-rate adjustment and Holm-adjusted P values control family-wise error. A grade records the criteria satisfied under the stated cumulative rule; it is neither an effect-size measure nor a calibrated probability of truth.
+`grading_1990_2014/third_star_grades.csv` contains the common 1990–2014 estimates and grades. Confidence limits are on the scale specified by the corresponding estimator. P values and adjusted probabilities are distinct quantities; `q` denotes false-discovery-rate adjustment and Holm-adjusted P values control family-wise error. A grade records the criteria satisfied under the cumulative rule and is interpreted alongside the model-specific estimates and uncertainty.
 
 `results/analysis_snapshot.csv` retains the historical 158-country working table. `outcome_audit/corrected_snapshot.csv` contains the health-mean reconstruction. These are distinct from the pair-specific primary samples and should not be pooled into a single table of independent observations.
 
@@ -38,6 +38,6 @@ Each `historical_plot_inputs/*.csv` contains `Code`, `variable`, `Year` and `val
 
 ## Reading the complete outputs
 
-The directory and variable names are retained to keep the public archive compatible with the validated analysis. The code and `docs/ANALYSIS.md` in the repository map each script to its inputs and outputs. Source metadata describe definitions and original processing; historical metadata may describe the evidence available at an earlier analytical stage. The primary specification and its interpretation are stated in the archive README.
+The directory and variable names are retained to keep the public archive compatible with the validated analysis. The code and `docs/ANALYSIS.md` in the repository map each script to its inputs and outputs. Source metadata preserve the provider definitions and processing information associated with each frozen dataset. The primary specification and its interpretation are stated in the archive README.
 
 Cumulative grading requires crude support before promotion. Two stars require both country-mean screens and matching directions. Three stars additionally require a matching delayed estimate and the Holm-adjusted maximum of all three component P values. A zero grade can therefore coexist with an adjusted association below the BH threshold.

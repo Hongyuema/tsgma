@@ -1,35 +1,17 @@
-# TSGMA research data, version 1.2.0
+# Aggregate inputs and reference results
 
-Hongyue Ma. 2026. TSGMA: data and code for macro association analysis.
+`tsgma-data-v1.4.2.zip` contains frozen inputs and numerical reference results for the dietary application of TSGMA. Extract it with `python code/prepare_inputs.py` from the repository. The README at the repository root gives the complete analysis commands.
 
-This archive contains the frozen numerical inputs and reference results for the dietary application of Three-star Global Macro Association analysis. It supports reproduction of all numerical analyses, including eligibility assessment, country-mean associations, temporal models, sensitivity analyses, simulations and the complete period search. No participant-level records are included.
-
-Version-specific data and code deposit: doi:10.5281/zenodo.24527413.
-
-The framework uses cumulative grading. This example evaluates all 48 pairs at every stage so that findings excluded by sequential screening remain visible. The supplied code is the complete reference implementation, not an optimized early-stopping implementation.
-
-## Reproduction
-
-Use the code in Hongyuema/tsgma, version 1.2.0, and the pinned Python environment described in its README. From the code repository:
-
-```bash
-python code/reproduce.py --analysis-only \
-  --archive /path/to/tsgma-data-v1.2.0 \
-  --output /path/to/new-reconstruction
-```
-
-The output directory must be new. The runner first checks SHA-256 hashes, then rebuilds the analyses in that directory and compares all 116 numerical tables and four analysis-metadata records. It does not download replacement data. The public archive excludes publication artwork and published source documents. The numerical observations in eight historical Prism projects are supplied as lossless CSV exports; the original project formatting is not needed for the statistical calculations.
-
-## Contents
-
-| Directory | Contents |
+| Directory after extraction | Contents |
 | --- | --- |
-| `inputs` | Historical country-mean workbook, frozen WHO diabetes query, World Bank regional classifications and supplementary covariate series |
-| `annual_sources` | Frozen dietary, total-energy, cereal, GDP and health series, with source metadata |
-| `historical_sources` | Historical workbooks and dietary export used to reconstruct country means and source definitions |
-| `historical_plot_inputs` | Numerical observations from eight descriptive time-series examples and the alcohol-source workbook |
-| `grading_1990_2014` | Primary annual panel, pair-specific eligibility, grades and timing checks |
-| `period_search` | All 952 period–lag settings and their estimates, including unsuccessful settings |
-| Other analysis directories | Country-mean results, sensitivity analyses, diagnostics, simulations and source comparisons |
+| `data/study/annual_sources` | Food supply, total energy, cereal, GDP and health series, with source metadata |
+| `data/study/inputs` | Country summaries, WHO diabetes records, geographic classifications and supplementary covariates |
+| `data/study/historical_sources` | Source workbooks and dietary exports for country-summary comparisons |
+| `data/study/grading_1990_2014` | Complete-history panel, eligibility and estimates for the common 1990–2014 comparison |
+| `data/study/period_search` | All 952 period–lag settings and their estimates |
+| `reference_results/outcome_periods` | Outcome-specific primary estimates, eligibility, diagnostics, comparisons and simulations |
+| `reference_results/revision_2` | Common-period reference estimates |
 
-Reference results allow numerical comparison with a fresh execution of the analyses. Historical country summaries and harmonized annual inputs are stored separately because their definitions, source releases and coverage differ. Source vintages are incomplete for some historical country-mean fields. These secondary comparisons are distinguished from the primary models, which use documented annual food, outcome, GDP and energy records. The manifest gives checksums for the distributed files.
+Country-summary and annual-source analyses have different definitions and eligibility rules. Their populations and periods are recorded with the estimates. The primary analysis uses documented annual food, health, GDP and energy records. Older versioned archives retain the inputs associated with their respective releases.
+
+All records are national aggregates. Source-specific rights and attribution requirements appear in `SOURCES_AND_LICENCES.md`. Version 1.4.2 is deposited at doi:10.5281/zenodo.24870756.

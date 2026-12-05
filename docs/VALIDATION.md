@@ -1,53 +1,17 @@
 # Numerical verification
 
-## Current analysis
+## Primary estimates
 
-Version 1.4.1 changes documentation only. It retains the statistical code, inputs and numerical reference results of version 1.4.0. The current primary checks are implemented in `code/validate_primary.py`; unit tests are in `tests/`. The following dated records describe earlier releases and their corresponding analyses.
+`code/validate_primary.py` checks eligibility, model estimates, multiplicity corrections and cumulative grades against independent calculations. Explicit full-dummy regressions reproduce nine linear, quadratic and spline temporal fits and their country-clustered covariance matrices. Primary reference estimates and native Prism regression exports are stored in `reference_results/outcome_periods`; all 48 Prism fits agree in sample size and displayed R-squared.
 
-# Cumulative grading verification
+Unit tests cover the cumulative criteria, direction agreement, the maximum-P conjunction, complete testing families and the temporal projection. Continuous integration runs the synthetic tests. Full-data comparisons are recorded separately because they also require the frozen study archive.
 
-Version 1.2.0 retains the frozen inputs, analytical samples and model specifications. Eight independent tests passed, including checks that adjustment-only support cannot bypass the crude stage, direction reversals prevent promotion, all three P values enter the conjunction, and multiplicity correction uses the full family. Independent explicit-design calculations verified the primary and sensitivity panel estimates and grades.
+## Supplementary numerical reconstruction
 
-The primary analysis, four timing comparisons, the earlier harmonized-window grading, all 952 exploratory settings and the 200-replicate-per-scenario grading benchmark were rerun. The primary counts are 29, 12, 7 and 0 for grades zero through three. The exploratory search still contains 17 within-setting third-star findings, all for cereals and diabetes, with none surviving correction across the full search. The current-and-delayed simulation assigns three stars in 550 of 600 designated-pair evaluations and in none of the other 9,000 evaluations.
+The complete supplementary pipeline reproduced 116 numerical tables: 108 were byte-identical and eight agreed within relative tolerance 1e-9 and absolute tolerance 1e-12. All four analysis-metadata comparisons passed. File-level comparisons are recorded in `cumulative_reproduction_report.csv` and `public_data_reproduction_report.csv`.
 
-A fresh full numerical reconstruction passed all 116 table comparisons (108 byte-identical and eight numerically equivalent within rtol=1e-9 and atol=1e-12) and all four metadata comparisons. The file-level report is `docs/cumulative_reproduction_report.csv`. These checks establish computational agreement, not general statistical validity.
+Checks include the 1990–2014 cumulative grades, timing comparisons, all 952 exploratory settings, and the fixed-input simulation benchmark. The exploratory search contains 17 within-setting third-star findings for cereals and diabetes, with none surviving full-search correction. The fixed-input current-and-delayed scenario assigns three stars in 550 of 600 designated-pair evaluations and none of the other 9,000 evaluations.
 
-The following sections document earlier verification of version 1.1.0, not the cumulative grading update.
+## Scope of verification
 
-# Verification record
-
-## Public data release, 25 November 2026
-
-Version 1.1.0 adds a numerical-only reproduction mode and the public data archive. A fresh reconstruction using that archive reproduced all 116 numerical tables: 108 were byte-identical and eight agreed within the stated tolerances. All four analysis-metadata comparisons passed. The public reference metadata identify the distributed inputs and outputs. All observations exported from the eight historical Prism projects were checked for exact equality with their original series. The six independent statistical tests also passed.
-
-The file-level numerical report is `docs/public_data_reproduction_report.csv`. The earlier full-artwork verification below remains a separate check of the licensed submission archive; no public-artwork reproduction is claimed.
-
-The publication preparation check was run on 24 November 2026 with Python 3.12 and the pinned packages in `requirements.txt`.
-
-## Statistical tests
-
-Six independent tests passed. They cover opposite-sign exclusion, the maximum-P conjunction rule, all four star grades, correction over the complete 48-pair family, removal of the absorbed panel terms, and agreement with an explicit dummy-variable regression and its cluster-robust covariance.
-
-The synthetic example produced a delayed coefficient of 0.664 with a 95% interval of 0.564 to 0.763; its generating coefficient was 0.600. It is a demonstration, not an empirical validation of the method.
-
-## Full study reconstruction
-
-The complete pipeline was run against the frozen study archive in a new output directory. All 172 archived outputs were reproduced:
-
-| Comparison | Files |
-| --- | ---: |
-| Byte-identical numerical tables | 108 |
-| Numerically equivalent tables | 8 |
-| Identical analysis metadata | 4 |
-| Identical decoded PNG pixels | 26 |
-| Identical PDFs after removing creation/modification timestamps | 26 |
-
-The eight numerically equivalent tables passed tolerances of `rtol=1e-9` and `atol=1e-12`, together with the applicable decision checks. The file-level report is supplied as `docs/reproduction_report.csv`.
-
-The pipeline also executed its model-specific verification scripts. The temporal verification covered 48 grades, 144 lag fits, and 240 unrestricted lag coefficients and confidence intervals.
-
-## Changes made for distribution
-
-All 43 analysis scripts were formatted, and their abstract syntax trees were compared with the archived scripts before changing the runner. Formatting did not change executable statements. The runner was then given an explicit `--archive` argument and made to execute the repository's scripts against the selected archive. This modified runner was used for the full reconstruction reported above.
-
-These checks establish agreement with the frozen computational results and selected independent numerical calculations. They do not establish the validity of causal interpretation, general performance outside the evaluated simulations, or independence from the original data sources. GitHub-hosted continuous integration is a separate check of the synthetic tests, not a substitute for the full-data reproduction.
+These checks assess computational reproducibility and agreement between implementations. Statistical performance is evaluated by the generating scenarios described in `ANALYSIS.md`, with 1,000 independent panels for each of 12 scenarios. Country-clustered uncertainty relies on independence between country residuals; the regional-dependence scenarios examine sensitivity to departures from that assumption.

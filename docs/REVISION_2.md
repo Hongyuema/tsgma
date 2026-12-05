@@ -1,13 +1,7 @@
-# Version 1.3.0 analysis record
+# Common-period comparison: 1990–2014
 
-The primary analysis starts from all 192 three-letter source codes. All 159 historical roster entries are represented in this frame. The same pair-specific complete-history countries enter crude correlation, adjusted correlation and delayed models.
+This comparison uses country means and temporal outcomes over 1990–2014. Eligibility is evaluated across 192 source geographic codes, including the 159 units in the descriptive map roster. Pair-specific complete-history samples contain 119–122 countries or regions, with the same countries entering each grading stage.
 
-## Verified results
+The cumulative grades are 29 zero-star, 12 one-star, seven two-star and no three-star pairs. Six pairs meet the adjusted criterion without the crude criterion. Quadratic and natural cubic spline trends also yield no third stars. Restricting country means to 1992–2014 while retaining these country sets gives the same grade counts. Results are stored in `reference_results/revision_2`.
 
-The primary counts are 29 zero-star, 12 one-star, seven two-star and no three-star pairs. Six pairs meet only the adjusted screen. Quadratic and natural cubic spline trends also give no third-star pairs. The 1992–2014 comparison retains the same populations and grade counts. Available-case models include 145–149 countries and are reported separately.
-
-## Verification
-
-Eight unit tests pass. Linear, quadratic and spline residualized estimates and country-clustered covariance agree with explicit full-dummy regressions. All empirical multiplicity families agree with independent calculations. Native Prism N and R-squared agree for all 48 fits. Complete simulation distributions are available for 1,000 panels under each of 12 scenarios, with Monte Carlo uncertainty based on panels rather than pooled pair evaluations.
-
-These checks verify implementation consistency, not independence of countries, absence of confounding, or the appropriateness of a chosen statistical target. Country-clustered inference does not account for arbitrary dependence between countries. Grades do not establish causal effects or a universal ordering of scientific credibility.
+The primary outcome-specific estimates are documented in `ANALYSIS.md` and stored in `reference_results/outcome_periods`. Their periods and country sets differ from this comparison.

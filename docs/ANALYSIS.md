@@ -1,39 +1,44 @@
-# Analysis map
+# Analysis specification
 
-## Current primary analysis
+## Data and eligibility
 
-Versions 1.4.0 and 1.4.1 use outcome-specific country means: 1992–2017 for non-HDL cholesterol and hypertension, and 1992–2014 for diabetes. Crude models include 155–159 countries or regions and adjusted models include 140–143. Temporal models cover 1997–2014, with exposure histories from 1992, and retain all adjusted-stage countries. The numerical specification is unchanged in version 1.4.1.
+`code/prepare_inputs.py` extracts the frozen inputs and reference outputs. Annual data are joined by country code and year. The source frame contains 192 geographic codes, including all 159 units in the descriptive map roster. Primary country means cover 1992–2017 for non-HDL cholesterol and hypertension and 1992–2014 for diabetes, with matched years for food, outcome and covariates within each pair. Complete records determine the sample at each stage.
 
-Run `prepare_inputs.py`, `primary_analysis.py`, `primary_diagnostics.py`, `primary_sensitivity.py`, `simulation.py` and `validate_primary.py` from `code/` as described in the repository README. Current comparison files are in `reference_results/outcome_periods`. The 48 primary grades are 28 zero-star, 13 one-star, seven two-star and no three-star pairs.
+## Correlation and temporal models
 
+`code/primary_analysis.py` estimates crude Pearson correlations and partial correlations adjusted for log mean GDP and mean total energy. The respective sample ranges are 155–159 and 140–143 countries. Each crude and adjusted specification uses a separate BH family containing all 48 pairs.
 
-The conceptual workflow advances pairs sequentially to reduce the number requiring later analyses. This repository implements the complete evaluation used in the paper: every eligible pair is fitted at every stage, and grades are assigned afterwards using the cumulative criteria. It is not an optimized early-stopping implementation. The complete calculation exposes findings that a strictly sequential screen could miss. A future staged implementation requires an explicit multiplicity strategy; correcting only within the retained subset is not assumed to reproduce these full-family results.
+Temporal models retain all adjusted-stage countries over 1997–2014. Food and energy are expressed per 100 kcal/person/day. Current exposure and its preceding five-year mean enter with current and preceding five-year log GDP and energy, country and year effects, and country-specific trends. Country-clustered inference accounts for serial dependence within countries, with a finite-sample correction based on full model rank.
 
+One star requires crude BH q<0.05. Two stars require adjusted BH q<0.05 in the same direction. For three stars, all three estimates must agree in direction and the maximum of their unadjusted two-sided P values must pass Holm correction across 48 pairs. A direction mismatch gives a conjunction P of 1. All pairs are fitted at every stage before cumulative grades are assigned. This complete evaluation allows direct adjusted and temporal detection to be compared with cumulative screening.
 
-## Earlier analyses
+## Sensitivity analyses
 
-The following script map describes the historical supplementary pipeline retained for reproducibility. It is distinct from the current primary analysis above.
+`code/primary_diagnostics.py` evaluates rank correlations, HC3 intervals, exposure curvature, country influence, logit-transformed prevalence and joint food models. The poultry-for-red-meat contrast exchanges 10 kcal/person/day at fixed total energy and the remaining foods.
 
-The pipeline retains separate outputs for the submitted country means, source-reconciled means, common-window models and primary temporal grading. They answer different questions and should not be substituted for one another.
+`code/primary_sensitivity.py` distinguishes sample membership, averaging period, temporal coverage and trend specification. Recalculating crude correlations in adjusted samples isolates country selection. Recalculating country means over 1992–2014 on fixed rosters isolates the averaging period; both comparisons retain the primary temporal model. The 1992–2014 unbalanced-panel model retains only years with complete current observations and five-year input histories, requiring ten eligible years per country. Its estimates describe a broader population with unequal follow-up.
 
-| Stage | Main scripts | Output |
+A primary third-star finding is classified as supported under nonlinear adjustment only when a natural cubic spline trend model also meets the full 48-pair Holm conjunction in the same direction. Otherwise it is classified as trend-sensitive. Quadratic trends provide an intermediate comparison.
+
+The exploratory period search evaluates 136 intervals of at least ten consecutive outcome years within 1990–2014 and seven lag definitions, giving 952 settings and 45,696 pair-by-setting tests. Each setting recalculates all stages on fixed pair-specific complete-history samples. Both within-setting and full-search corrections are reported. The selected 1994–2004 cereal–diabetes interval is an illustration of period selection.
+
+## Simulation
+
+`code/simulation.py` generates 1,000 independent panels under each of 12 scenarios. Panels contain 90 countries, 31 input years, 16 foods and three outcomes, supporting the country-mean and temporal period lengths used in the empirical application. Scenarios evaluate null, current and delayed signals, suppression, opposing analytical scales, nonlinear shared trends, measurement error and regional dependence. Outputs include every grade, direct-screen detection, coefficient bias, interval coverage and Monte Carlo uncertainty.
+
+## Complementary analyses
+
+The following pipeline provides country-summary, common-period and source-comparison results. Each output identifies its own variable definitions and eligibility rules.
+
+| Purpose | Scripts | Results |
 | --- | --- | --- |
-| Country means | `audit_analysis.py`, `recover_outcomes.py` | Crude and partial correlations, uncertainty, covariate sensitivity and source reconciliation |
-| Annual reconstruction | `reconstruct_annual.py` | Harmonized annual panel, variable definitions, country rosters and contemporaneous models |
-| Earlier grading | `grade_extended_period.py`, `third_star.py` | Earlier 48-pair grades for 1990–2014, eligibility records and lag profiles |
-| Observation periods | `search_periods.py`, `fixed_lags.py` | Period and lag sensitivity, including the complete exploratory search |
-| Covariates and dependence | `current_food_models.py`, `current_model_diagnostics.py`, `regional_years.py` | Joint food models, residual diagnostics and regional year effects |
-| Scale and composition | `paired_slopes.py`, `compare_scales.py`, `meat_contrast.py`, `within_meat_contrast.py` | Between/within comparisons and specified energy contrasts |
-| Simulation | `simulate_screen.py`, `panel_benchmark.py`, `third_star_benchmark.py` | Performance under explicitly defined generating mechanisms |
-| Verification | `verify_*.py` | Independent reconstructions of selected estimates and model diagnostics |
-| Graphics | `style_figures.py`, `method_artwork.py`, `assemble_prism_figures.py` | Computational figure exports and assembly of archived Prism panels |
+| Country-summary associations and source concordance | `audit_analysis.py`, `recover_outcomes.py` | GDP and contextual adjustment; source-year matching |
+| Common 1992–2014 interval | `reconstruct_annual.py` | Annual panel, country rosters and contemporaneous models |
+| Common 1990–2014 grading | `grade_extended_period.py`, `third_star.py` | Complete-history eligibility and cumulative grades |
+| Observation periods and lags | `search_periods.py`, `fixed_lags.py` | Complete period search and fixed-offset comparisons |
+| Covariates and dependence | `current_food_models.py`, `current_model_diagnostics.py`, `regional_years.py` | Joint foods, residual diagnostics and region-year effects |
+| Analytical scale and dietary contrasts | `paired_slopes.py`, `compare_scales.py`, `meat_contrast.py`, `within_meat_contrast.py` | Between- and within-country estimates; equal-energy contrasts |
+| Simulation benchmarks | `simulate_screen.py`, `panel_benchmark.py`, `third_star_benchmark.py` | Country-mean, annual and fixed-input experiments |
+| Numerical verification | `verify_*.py` | Independent calculations and model diagnostics |
 
-Run the pipeline through `code/reproduce.py`. Individual scripts use paths relative to the working analysis directory and have dependencies on earlier outputs.
-
-`third_star.fit` removes country effects, year effects and optional country-specific linear trends from a complete balanced panel. Its covariance correction includes the absorbed terms in the model rank. It should not be used on an unbalanced panel by silently dropping rows or filling missing values. The main pipeline establishes complete pair-specific samples before calling it.
-
-`third_star.grades` implements cumulative promotion. The first two stages use separate full-family BH corrections and require matching signs for promotion. The third stage uses the maximum of the three unadjusted P values when all signs agree, or 1 otherwise, followed by full-family Holm correction. Strong evidence for one component cannot compensate for weak evidence for another. In this complete reference implementation, a crude-screen failure prevents promotion but does not exclude a pair from calculation or reporting.
-
-A window-specific grade depends on the years, lag definition and country sample used. The exploratory search evaluates all 48 pairs in every setting and reports the full search family. The historical 18-country trajectories are descriptive illustrations and do not determine eligibility or the third-star decision.
-
-The earlier country-mean and 1990–2014 temporal analyses used different populations. They remain secondary comparisons; the current Figure 2–4 correlation panels and the primary results tables use the outcome-specific specification above.
+`code/reproduce.py` runs this pipeline in dependency order. `third_star.fit` operates on complete balanced panels; the unbalanced temporal sensitivity model uses a separate estimator. The descriptive 18-country trajectories use the annual sources, while the formal grades use full pair-specific eligible samples.

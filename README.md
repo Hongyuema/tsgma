@@ -2,11 +2,11 @@
 
 Research code accompanying *Three-star Global Macro Association analysis for exploratory screening and the construction of macro association networks* by Hongyue Ma.
 
-Version 1.4.1 uses outcome-specific country-mean periods and a common temporal interval. Stars record concordance under a specified cumulative rule. They are not probabilities of truth or a universal ranking of scientific credibility.
+TSGMA combines country-mean correlation, covariate-adjusted correlation and within-country temporal analysis. Cumulative stars record concordance across these specified comparisons. The complete estimates, populations and periods provide the basis for interpreting each grade.
 
 ## Reproduction
 
-Use Python 3.12 and install `requirements.txt` in a virtual environment. The frozen archive `data/tsgma-data-v1.4.0.zip` supplies aggregate inputs and reference results. The preparation command extracts the inputs to `data/study`; no live download is needed.
+Use Python 3.12 and install `requirements.txt` in a virtual environment. The frozen archive `data/tsgma-data-v1.4.2.zip` supplies aggregate inputs and reference results. The preparation command extracts the inputs to `data/study`; no live download is needed.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -21,24 +21,32 @@ python -m unittest discover -s tests -v
 
 Commands work independently of the current directory. Results are written to `results`; `TSGMA_DATA` and `TSGMA_OUTPUT` override the input and output directories. `OPENBLAS_NUM_THREADS=1` can reduce overhead for small matrix operations. Simulations use 1,000 independent panels under each of 12 scenarios and take longer than the empirical analyses. Set `TSGMA_REPS` only for a shorter development run; such a run does not reproduce the manuscript simulation results.
 
-## Primary specification
 
-Country means cover 1992–2017 for non-HDL cholesterol and hypertension and 1992–2014 for diabetes. Within a pair, food, outcome and covariates use identical years. Complete food and outcome records yield 155–159 countries; GDP and energy availability yield 140–143 adjusted-stage countries. Crude correlations are also reported on those adjusted samples.
+## Primary analysis
 
-Temporal outcomes cover 1997–2014, using mean exposure over the preceding five years and histories beginning in 1992. All adjusted-stage countries are retained. Models include current food, current and lagged log GDP and energy, country/year effects and country-specific trends. Linear trends define the primary rule; quadratic and natural cubic spline models assess trend sensitivity. Every testing family includes all 48 pairs.
+Country means cover 1992–2017 for non-HDL cholesterol and hypertension and 1992–2014 for diabetes. Food, outcome and covariates use identical years within each pair. Complete food and outcome records yield 155–159 countries or regions; GDP and energy availability yield 140–143 adjusted-stage countries. Crude correlations are also reported on those adjusted samples.
 
-Primary counts are 28 zero-star, 13 one-star, seven two-star and no three-star pairs. Eight adjusted-only associations do not meet the crude-correlation criterion. The main and matched-sample results estimate different quantities and must be read with their samples, periods and uncertainty.
+Temporal models use outcomes in 1997–2014 and preceding five-year exposure means, with histories beginning in 1992. Every adjusted-stage country is retained. Models include current food supply, current and lagged log GDP and energy, country and year effects, and country-specific linear trends. Quadratic and natural cubic spline trends assess sensitivity to nonlinear trajectories. Each testing family contains all 48 pairs.
 
-## Reference results and alternatives
+The cumulative grades comprise 28 zero-star, 13 one-star, seven two-star and no three-star pairs. Eight additional associations meet the adjusted criterion without meeting the crude criterion. All pairs are evaluated at every stage, allowing cumulative grading to be compared with direct adjusted and temporal screening.
 
-`reference_results/outcome_periods` contains the primary reference outputs. `primary_candidate.csv` reports the primary estimates. `primary_comparators.csv` isolates crude-sample restriction and a common 1992–2014 mean period. The earlier-start available-case analysis uses 1992–2014 outcomes and separate country-year populations.
+## Sensitivity analyses
 
-`reference_results/revision_2` and earlier scripts preserve the preceding common-period and historical supplementary analyses. They are not the primary specification. The selected 1994–2004 cereal–diabetes example remains exploratory and fails full-search correction and nonlinear trend checks.
+The analyses distinguish four sources of variation:
+
+- **Sample membership:** recalculate the crude criterion in each adjusted-stage sample.
+- **Country-mean period:** use 1992–2014 means while holding the primary country rosters fixed.
+- **Temporal coverage:** fit the lag model to available outcome years in 1992–2014, requiring complete current inputs and preceding five-year histories for every retained year and at least ten eligible years per country. This unbalanced-panel analysis includes 145–149 countries and uses a separate 48-test family.
+- **Model specification:** assess nonlinear trends, rank correlations, HC3 inference, exposure curvature, influence, prevalence scale and mutual adjustment for foods.
+
+The first two comparisons retain the primary 1997–2014 temporal model. The exploratory period–lag search evaluates 952 settings on fixed complete-history samples. Its selected 1994–2004 cereal–diabetes example illustrates period selection; it meets the within-setting criterion but fails correction across the full search and nonlinear-trend checks.
+
+Reference estimates are in `reference_results/outcome_periods`. `primary_candidate.csv` gives primary estimates and grades; `primary_comparators.csv` gives the sample-membership and averaging-period comparisons. `reference_results/revision_2` contains the 1990–2014 common-period comparison. The analysis map in `docs/ANALYSIS.md` identifies the scripts and outputs for each scientific question.
 
 ## Figures
 
-Native Prism projects accompany the submission package; the public archive includes regression exports for numerical verification. Scatterplots use the primary means. The annual curves use the frozen source series; the 18 displayed countries are nonprobability examples. The atlas shows every temporal-eligible country for the corresponding three pairs over 1997–2014. Geographical maps were prepared in Tableau Desktop 2022.2; the panels were assembled in Adobe Illustrator.
+Radar plots were prepared in Python, scatterplots and descriptive annual area plots in GraphPad Prism 10, and geographic heat maps in Tableau Desktop 2022.2. Panels were assembled in Adobe Illustrator and Python. The public archive includes numerical Prism regression exports; native artwork accompanies the submission package. The 18 displayed countries provide nonprobability descriptive examples. The atlas uses common axes for every temporally eligible country in the corresponding three pairs.
 
-## Data and licensing
+## Data and citation
 
-Code is licensed under MIT. Aggregate third-party data retain their source-specific terms; see `data/LEGACY_SOURCES_AND_LICENCES.md`. No individual participant records are included. Version 1.4.1: doi:10.5281/zenodo.24813926. The earlier version 1.2.0 remains available at doi:10.5281/zenodo.24527413. The retained version 1.3.0 data archive belongs to the preceding specification.
+Version 1.4.2: doi:10.5281/zenodo.24870756. The release contains aggregate national data and no participant-level records. Code is licensed under MIT; third-party data retain the terms recorded in `data/SOURCES_AND_LICENCES.md`.

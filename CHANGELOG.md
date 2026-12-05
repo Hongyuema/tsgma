@@ -1,8 +1,13 @@
 # Changelog
 
+## 1.4.2
+
+Organizes the analysis documentation by data eligibility, correlation, temporal modelling, sensitivity analysis and simulation. Distinguishes averaging-period comparisons from the unbalanced temporal model and the exploratory period search. Clarifies the FAO food-balance estimation procedures. Removes the explanatory footer from the optional flowchart utility. Statistical calculations, observations and numerical reference estimates are unchanged.
+
+
 ## 1.4.1
 
-Documentation revision accompanying the revised manuscript presentation. Clarifies visualization software, data provenance and reproduction instructions. Statistical code, data and numerical reference results are unchanged from version 1.4.0.
+Clarifies the documentation of analysis, visualization and data provenance. Clarifies visualization software, data provenance and reproduction instructions. Statistical code, data and numerical reference results are unchanged from version 1.4.0.
 
 ## 1.4.0
 

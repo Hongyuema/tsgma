@@ -1,4 +1,4 @@
-"""Unified annual inputs, eligibility and model-specific evidence for the R2 revision."""
+"""Annual inputs, eligibility and model-specific association estimates."""
 
 from pathlib import Path
 import sys, json, hashlib

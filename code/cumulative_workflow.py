@@ -37,10 +37,6 @@ def draw(source, destination):
     replace((942,1010,1025,1049),'1 star',8.5,tuple(v/255 for v in original.convert('RGB').getpixel((942,1005))))
     replace((1321,1010,1410,1049),'2 stars',8.5,tuple(v/255 for v in original.convert('RGB').getpixel((1321,1005))))
     replace((1518,1010,1607,1049),'3 stars',8.5,tuple(v/255 for v in original.convert('RGB').getpixel((1518,1005))))
-    ax.text(w/2,1175,'Sequential screening and cumulative grading do not establish causality.',
-            ha='center',va='center',fontfamily='Arial',fontsize=9.1)
-    ax.text(w/2,1210,'In this application, all 48 pairs were evaluated at every stage.',
-            ha='center',va='center',fontfamily='Arial',fontsize=9.1)
     destination=Path(destination);destination.parent.mkdir(parents=True,exist_ok=True)
     fig.savefig(destination.with_suffix('.pdf'),facecolor='white')
     fig.savefig(destination.with_suffix('.png'),dpi=300,facecolor='white')

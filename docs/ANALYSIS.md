@@ -10,7 +10,7 @@
 
 Temporal models retain all adjusted-stage countries over 1997–2014. Food and energy are expressed per 100 kcal/person/day. Current exposure and its preceding five-year mean enter with current and preceding five-year log GDP and energy, country and year effects, and country-specific trends. Country-clustered inference accounts for serial dependence within countries, with a finite-sample correction based on full model rank.
 
-One star requires crude BH q<0.05. Two stars require adjusted BH q<0.05 in the same direction. For three stars, all three estimates must agree in direction and the maximum of their unadjusted two-sided P values must pass Holm correction across 48 pairs. A direction mismatch gives a conjunction P of 1. All pairs are fitted at every stage before cumulative grades are assigned. This complete evaluation allows direct adjusted and temporal detection to be compared with cumulative screening.
+One star requires crude BH q<0.05. A one-star pair receives two stars when adjusted BH q<0.05 and the direction is unchanged. For three stars, all three estimates must agree in direction and the maximum of their unadjusted two-sided P values must pass Holm correction across 48 pairs. A direction mismatch gives a conjunction P of 1. All pairs are fitted at every stage before cumulative grades are assigned. This complete evaluation allows direct adjusted and temporal detection to be compared with cumulative screening.
 
 ## Sensitivity analyses
 

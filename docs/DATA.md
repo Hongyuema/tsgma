@@ -1,6 +1,6 @@
 # Data and source materials
 
-The archive `data/tsgma-data-v1.4.2.zip` supplies frozen aggregate inputs, data documentation and reference estimates. It is deposited with the code at doi:10.5281/zenodo.24870756. Run `python code/prepare_inputs.py` to extract the files, then follow the repository README.
+The archive `data/tsgma-data-v1.4.3.zip` supplies frozen aggregate inputs, data documentation and reference estimates. It is deposited with the code at doi:10.5281/zenodo.24888254. Run `python code/prepare_inputs.py` to extract the files, then follow the repository README.
 
 ## Primary dataset
 
@@ -10,7 +10,7 @@ The dietary release combines FAO food-balance estimation procedures used through
 
 ## Complementary datasets
 
-The country-summary dataset supports GDP- and schooling-adjusted comparisons. Some of its contextual fields lack complete source-vintage information, and the cereal field has an unresolved aggregation formula. The primary annual models use explicit FAO item definitions, including the complete cereal group excluding beer (2905).
+The country-summary dataset supports GDP- and schooling-adjusted comparisons. The workbook does not document the source dates for every contextual field or the aggregation formula for its cereal column. The primary annual models use explicit FAO item definitions, including the complete cereal group excluding beer (2905).
 
 Common-period analyses, the complete exploratory period search and available-observation temporal estimates are stored separately, with their populations and periods identified. The selected 1994–2004 cereal–diabetes interval illustrates sensitivity to period selection.
 

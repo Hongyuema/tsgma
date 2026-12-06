@@ -4,7 +4,7 @@
 
 `code/validate_primary.py` checks eligibility, model estimates, multiplicity corrections and cumulative grades against independent calculations. Explicit full-dummy regressions reproduce nine linear, quadratic and spline temporal fits and their country-clustered covariance matrices. Primary reference estimates and native Prism regression exports are stored in `reference_results/outcome_periods`; all 48 Prism fits agree in sample size and displayed R-squared.
 
-Unit tests cover the cumulative criteria, direction agreement, the maximum-P conjunction, complete testing families and the temporal projection. Continuous integration runs the synthetic tests. Full-data comparisons are recorded separately because they also require the frozen study archive.
+Unit tests cover the cumulative criteria, direction agreement, the maximum-P conjunction, complete testing families and the temporal projection. Continuous integration extracts the frozen study inputs, runs the unit tests, recalculates the primary estimates and checks them against the reference results.
 
 ## Supplementary numerical reconstruction
 

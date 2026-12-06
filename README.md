@@ -6,7 +6,7 @@ TSGMA combines country-mean correlation, covariate-adjusted correlation and with
 
 ## Reproduction
 
-Use Python 3.12 and install `requirements.txt` in a virtual environment. The frozen archive `data/tsgma-data-v1.4.2.zip` supplies aggregate inputs and reference results. The preparation command extracts the inputs to `data/study`; no live download is needed.
+Use Python 3.12 and install `requirements.txt` in a virtual environment. The frozen archive `data/tsgma-data-v1.4.3.zip` supplies aggregate inputs and reference results. The preparation command extracts the inputs to `data/study`; no live download is needed.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -41,12 +41,18 @@ The analyses distinguish four sources of variation:
 
 The first two comparisons retain the primary 1997–2014 temporal model. The exploratory period–lag search evaluates 952 settings on fixed complete-history samples. Its selected 1994–2004 cereal–diabetes example illustrates period selection; it meets the within-setting criterion but fails correction across the full search and nonlinear-trend checks.
 
-Reference estimates are in `reference_results/outcome_periods`. `primary_candidate.csv` gives primary estimates and grades; `primary_comparators.csv` gives the sample-membership and averaging-period comparisons. `reference_results/revision_2` contains the 1990–2014 common-period comparison. The analysis map in `docs/ANALYSIS.md` identifies the scripts and outputs for each scientific question.
+Reference estimates are in `reference_results/outcome_periods`. `primary_candidate.csv` gives primary estimates and grades; `primary_comparators.csv` gives the sample-membership and averaging-period comparisons. `reference_results/revision_2` contains the 1990–2014 common-period comparison. `docs/ANALYSIS.md` identifies the scripts and outputs for each scientific question.
 
 ## Figures
 
-Radar plots were prepared in Python, scatterplots and descriptive annual area plots in GraphPad Prism 10, and geographic heat maps in Tableau Desktop 2022.2. Panels were assembled in Adobe Illustrator and Python. The public archive includes numerical Prism regression exports; native artwork accompanies the submission package. The 18 displayed countries provide nonprobability descriptive examples. The atlas uses common axes for every temporally eligible country in the corresponding three pairs.
+Radar plots were prepared in Python, scatterplots and descriptive annual area plots in GraphPad Prism 10, and geographic heat maps in Tableau Desktop 2022.2. Panels were assembled in Adobe Illustrator and Python. The public archive includes numerical Prism regression exports; native artwork accompanies the submission package. The 18 displayed countries provide nonprobability descriptive examples. The trajectory atlas uses common axes for all countries eligible for the temporal models of the three displayed pairs.
 
 ## Data and citation
 
-Version 1.4.2: doi:10.5281/zenodo.24870756. The release contains aggregate national data and no participant-level records. Code is licensed under MIT; third-party data retain the terms recorded in `data/SOURCES_AND_LICENCES.md`.
+Version 1.4.3: doi:10.5281/zenodo.24888254. The release contains aggregate national data and no participant-level records. Code is licensed under MIT; third-party data retain the terms recorded in `data/SOURCES_AND_LICENCES.md`.
+
+## Versions and file verification
+
+The release number identifies the code, documentation and data used together. Cite the release and its DOI when reproducing the analysis. Previous releases remain available in the version history.
+
+`MANIFEST_SHA256.json` records a SHA-256 checksum for each release file. A checksum is calculated from the file contents and can be compared after downloading to check that the file has not changed. The data archive checksums are listed in `data/SHA256SUMS`; they can be checked with `shasum -a 256 -c data/SHA256SUMS` from the repository root.

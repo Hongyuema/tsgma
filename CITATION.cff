@@ -5,7 +5,7 @@ title: "TSGMA research code"
 authors:
   - family-names: Ma
     given-names: Hongyue
-version: 1.4.2
+version: 1.4.3
 license: MIT
 abstract: >-
   Research code for Three-star Global Macro Association analysis, combining
@@ -15,4 +15,4 @@ abstract: >-
 repository-code: "https://github.com/Hongyuema/tsgma"
 url: "https://github.com/Hongyuema/tsgma"
 date-released: "2026-12-06"
-doi: "10.5281/zenodo.24870756"
+doi: "10.5281/zenodo.24888254"

@@ -1,4 +1,4 @@
-"""Restore the submitted figure motifs using the archived scientific estimates."""
+"""Assemble figures in the source artwork style using the archived estimates."""
 
 from pathlib import Path
 import argparse
@@ -198,7 +198,7 @@ def make(assets, csv, out, annual_models, paired_contrasts):
         fontsize=11,
     )
     save(f, "Graphical_abstract")
-    # Retain the author's database illustrations; the two arrows describe prospective steps.
+    # Database illustrations and arrows depict the proposed network construction.
     f, a = canvas((8.2, 2.0))
     for x, rect, label in [
         (0.018, (0.046, 0.030, 0.249, 0.216), "Country-level indicators"),

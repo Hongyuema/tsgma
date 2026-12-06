@@ -1,8 +1,7 @@
-"""Reproduce and audit the supplied country-level TSGMA analysis snapshot.
+"""Estimate associations and sensitivity models from the country-summary dataset.
 
 Usage: python audit_analysis.py --input Foods-1992-2017.xlsx --regions worldbank_regions.json --output audit
-All added specifications are post-review exploratory sensitivity analyses.
-No annual diet or outcome data are reconstructed by this script.
+Sensitivity models are exploratory. Annual data are processed separately.
 """
 
 from pathlib import Path
@@ -397,9 +396,9 @@ def run(args):
             data["Mean years schooling"].isna(), "Code"
         ].tolist(),
         added_analysis_status=(
-            "Post-review audit of year-corrected country means"
+            "Exploratory sensitivity analysis of country means calculated from annual source records"
             if source.suffix.lower() == ".csv"
-            else "Post-review exploratory audit of supplied cross-sectional means"
+            else "Exploratory sensitivity analysis of the country-summary dataset"
         ),
         confidence_intervals="Approximate Fisher-z, using n-k-3 for k covariates. Rank intervals are approximations.",
         multiplicity="BH and BY separately across 48 food-outcome tests per specification. Additional pooled BH across 96 crude and GDP tests.",

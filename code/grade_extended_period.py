@@ -1,4 +1,4 @@
-"""Primary TSGMA grading on the full common outcome period, 1990–2014."""
+"""Cumulative TSGMA grading for the common 1990–2014 comparison."""
 
 from pathlib import Path
 import numpy as np

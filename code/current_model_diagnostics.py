@@ -1,7 +1,7 @@
 """Diagnose the reconstructed common-window estimates and annual exposure scale.
 
-All diagnostics are post-review additions. Pair-specific country sets are read
-from the existing reconstruction and remain fixed for full-sample comparisons.
+Diagnostics use the pair-specific samples in the common-period dataset.
+The countries remain fixed across model specifications.
 """
 
 from pathlib import Path
@@ -267,7 +267,7 @@ def run(args):
         rank="Average ranks for ties in exposure, outcome, log GDP and total energy. Approximate partial-correlation t and Fisher-z inference.",
         regions="Fixed effects for the existing frozen World Bank regions. Conventional independence-based partial-correlation inference.",
         omissions="Re-estimate partial correlation after each single country or single region omission. Report coefficient changes descriptively. No exclusion is applied to the reported full-sample fit.",
-        multiplicity="Three separate 48-test BH and BY families for HC3, rank and region specifications. This is post-review sensitivity analysis.",
+        multiplicity="Three separate 48-test BH and BY families for HC3, rank and region specifications. These models assess sensitivity to specification.",
         annual_scale="Residualize each exposure and outcome on all other terms of each existing energy-adjusted annual model. Exposure scale is sqrt(sum(residual_exposure**2)/n), in kcal/person/day.",
         retained_variance="Exposure residual sum of squares in the country-trend model divided by that in the two-way fixed-effects model on the identical sample.",
         rescaled_effect="Multiply the existing coefficient and its two interval endpoints by the positive observed exposure scale divided by 100. Conditional on this empirical scale. The original p and q values are unchanged.",

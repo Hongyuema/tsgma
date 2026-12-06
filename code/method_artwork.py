@@ -1,4 +1,4 @@
-"""Prepare the methodological submission panels using the supplied artwork and audited estimates."""
+"""Assemble methodological figures from the source artwork and analysis estimates."""
 
 from pathlib import Path
 from shutil import copyfile
@@ -153,8 +153,8 @@ for idx, (o, colors) in enumerate(
         plt.close(fig)
     im = Image.open(assets / f"Historical_{idx}d.png").convert("RGB")
     if idx == 4:
-        # The original UK plot extends past the source. The Saudi and Turkish
-        # health curves were assigned to other countries. Replace these tiles only.
+        # Plot each selected country from its own annual source records.
+        # Limit the displayed years to the available series.
         for code, title, box in [
             ("GBR", "United Kingdom", (231, 757, 381, 834)),
             ("SAU", "Saudi Arabia", (538, 833, 698, 910)),

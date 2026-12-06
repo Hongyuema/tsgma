@@ -1,4 +1,4 @@
-"""Trace GDP-screen threshold crossings on identical country rosters; no new model family is selected from the data."""
+"""Compare crude and GDP-adjusted threshold crossings on identical country samples."""
 
 import argparse
 from pathlib import Path

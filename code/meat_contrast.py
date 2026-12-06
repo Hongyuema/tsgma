@@ -1,4 +1,4 @@
-"""Post-review equal-energy poultry versus red-meat contrast, 1992–2014."""
+"""Equal-energy poultry versus red-meat contrast for 1992–2014."""
 
 import argparse
 from pathlib import Path

@@ -1,4 +1,4 @@
-"""Compare archived long and wide annual source sheets to the exact submitted means."""
+"""Compare annual source sheets with the country-summary outcome means."""
 
 import argparse
 from pathlib import Path
@@ -71,7 +71,7 @@ def run(root):
                             matching_raw_year=year - 1,
                         )
                     )
-        # Preserve the submitted bit pattern when the annual source cells agree.
+        # Retain the country-summary value when every annual source cell agrees.
         changed_mean = (long.mean(axis=1) - original[outcome]).abs() > 1e-10
         corrected.loc[changed_mean, outcome] = long.mean(axis=1).loc[changed_mean]
         for code in codes:

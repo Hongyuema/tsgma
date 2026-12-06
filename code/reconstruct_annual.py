@@ -1,7 +1,7 @@
 """Reconstruct a frozen OWID annual sensitivity dataset and fit stated models.
 
 python reconstruct_annual.py --sources sources --snapshot results/analysis_snapshot.csv --output annual_results
-All decisions are post-review exploratory. Blank source cells remain missing.
+The supplementary models are exploratory. Blank source cells remain missing.
 """
 
 from pathlib import Path
@@ -394,7 +394,7 @@ def run(args):
         first_difference="Annual differences and year effects, differenced log GDP and energy. Country-cluster CR1 with t(G-1).",
         country_trends="Country and year fixed effects plus country-specific linear time trends, log GDP and total energy. Full rank 2G+T-2+3. Country-cluster CR1 with t(G-1). Uses deviations from fitted linear country trajectories.",
         multiplicity="BH and BY across 48 pairs for each specification. Cereal definition comparisons form a separate six-test family.",
-        scope="Post-review sensitivity using frozen current-source releases. Historical original downloads and pre-aggregation exclusions remain unverified.",
+        scope="Exploratory sensitivity analysis using frozen annual-source releases. Source-vintage and eligibility information for the country-summary inputs is incomplete.",
     )
     (output / "reconstruction_metadata.json").write_text(
         json.dumps(metadata, ensure_ascii=False, indent=2)

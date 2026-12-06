@@ -1,4 +1,4 @@
-"""Pair-specific calendar coverage and GDP-selection sensitivity on the supplied roster."""
+"""Calendar coverage and GDP-availability sensitivity in the country-summary sample."""
 
 import argparse
 from pathlib import Path

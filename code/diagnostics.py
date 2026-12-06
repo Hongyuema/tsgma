@@ -1,4 +1,4 @@
-"""Sensitivity analyses on the primary eligible samples."""
+"""Sensitivity analyses on the common-period eligible samples."""
 
 from pathlib import Path
 import sys, json

@@ -20,7 +20,7 @@
 | `Mean years schooling` | Average years of schooling for ages 15–64; the historical mean uses available observations and is not a complete annual series |
 | `Smoke` | Historical tobacco-use prevalence covariate, percent; source vintage is not fully documented in the original workbook |
 | `BMI>25` | Historical overweight-prevalence covariate, percent; source vintage is not fully documented in the original workbook |
-| `Calories` | Recorded historical calorie covariate; its original construction is unresolved and it is not substituted for harmonized `Total_energy` |
+| `Calories` | Calorie covariate in the country-summary workbook; its construction is not documented. The annual models use `Total_energy` |
 
 ## Primary files
 
@@ -30,9 +30,9 @@ The primary results are in `reference_results/outcome_periods/primary_candidate.
 
 `grading_1990_2014/panel_1985_2014.csv` is the harmonized annual panel for the common 1990–2014 analysis. Eligibility is evaluated separately for each food–outcome pair. The preceding five-year exposure mean is constructed from years t−5 through t−1; it excludes year t. Current and delayed covariates, country and year effects, and country-specific linear trends are defined in the code.
 
-`grading_1990_2014/third_star_grades.csv` contains the common 1990–2014 estimates and grades. Confidence limits are on the scale specified by the corresponding estimator. P values and adjusted probabilities are distinct quantities; `q` denotes false-discovery-rate adjustment and Holm-adjusted P values control family-wise error. A grade records the criteria satisfied under the cumulative rule and is interpreted alongside the model-specific estimates and uncertainty.
+`grading_1990_2014/third_star_grades.csv` contains the common 1990–2014 estimates and grades. Confidence limits are on the scale specified by the corresponding estimator. Unadjusted and multiplicity-adjusted P values are reported separately. The symbol `q` denotes a P value adjusted for false discovery rate; Holm-adjusted P values control family-wise error. A grade records the criteria satisfied under the cumulative rule and is interpreted alongside the model-specific estimates and uncertainty.
 
-`results/analysis_snapshot.csv` retains the historical 158-country working table. `outcome_audit/corrected_snapshot.csv` contains the health-mean reconstruction. These are distinct from the pair-specific primary samples and should not be pooled into a single table of independent observations.
+`results/analysis_snapshot.csv` contains the 158-country summary dataset. `outcome_audit/corrected_snapshot.csv` contains the health-mean reconstruction. These files contain alternative summaries of overlapping source records; the primary samples are defined separately for each pair.
 
 Each `historical_plot_inputs/*.csv` contains `Code`, `variable`, `Year` and `value`. Values are exported directly from the numerical columns of the historical Prism projects. Their role is descriptive; the plotted examples do not determine eligibility for the primary temporal analysis.
 

@@ -1,6 +1,6 @@
 # Aggregate inputs and reference results
 
-`tsgma-data-v1.4.2.zip` contains frozen inputs and numerical reference results for the dietary application of TSGMA. Extract it with `python code/prepare_inputs.py` from the repository. The README at the repository root gives the complete analysis commands.
+`tsgma-data-v1.4.3.zip` contains frozen inputs and numerical reference results for the dietary application of TSGMA. Extract it with `python code/prepare_inputs.py` from the repository. The README at the repository root gives the complete analysis commands.
 
 | Directory after extraction | Contents |
 | --- | --- |
@@ -14,4 +14,4 @@
 
 Country-summary and annual-source analyses have different definitions and eligibility rules. Their populations and periods are recorded with the estimates. The primary analysis uses documented annual food, health, GDP and energy records. Older versioned archives retain the inputs associated with their respective releases.
 
-All records are national aggregates. Source-specific rights and attribution requirements appear in `SOURCES_AND_LICENCES.md`. Version 1.4.2 is deposited at doi:10.5281/zenodo.24870756.
+All records are national aggregates. Source-specific rights and attribution requirements appear in `SOURCES_AND_LICENCES.md`. Version 1.4.3 is deposited at doi:10.5281/zenodo.24888254.
